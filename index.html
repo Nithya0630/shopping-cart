@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Order Tracker</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f4f4;
+padding:20px;
+}
+
+.container{
+display:flex;
+gap:30px;
+}
+
+.products{
+flex:2;
+}
+
+.product{
+background:white;
+padding:15px;
+margin-bottom:10px;
+box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+
+.cart{
+flex:1;
+background:white;
+padding:20px;
+box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+
+button{
+padding:6px 10px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Order Tracker</h2>
+
+<div class="container">
+
+<div class="products" id="productList"></div>
+
+<div class="cart">
+<h3>Cart</h3>
+<ul id="cartItems"></ul>
+<h4>Total: $<span id="total">0</span></h4>
+</div>
+
+</div>
+
+<script>
+
+let products = [
+{name:"Laptop", price:800},
+{name:"Headphones", price:120},
+{name:"Keyboard", price:60},
+{name:"Mouse", price:40}
+];
+
+let cart = [];
+
+let productList = document.getElementById("productList");
+let cartItems = document.getElementById("cartItems");
+let total = document.getElementById("total");
+
+function displayProducts(){
+
+products.forEach(product => {
+
+let div = document.createElement("div");
+div.className="product";
+
+div.innerHTML = `
+<h4>${product.name}</h4>
+<p>Price: $${product.price}</p>
+<button>Add to Cart</button>
+`;
+
+div.querySelector("button").onclick=function(){
+addToCart(product);
+}
+
+productList.appendChild(div);
+
+});
+
+}
+
+function addToCart(product){
+
+cart.push(product);
+updateCart();
+
+}
+
+function removeFromCart(index){
+
+cart.splice(index,1);
+updateCart();
+
+}
+
+function updateCart(){
+
+cartItems.innerHTML="";
+let totalPrice = 0;
+
+cart.forEach((item,index)=>{
+
+let li = document.createElement("li");
+li.innerHTML = `${item.name} - $${item.price}
+<button>Remove</button>`;
+
+li.querySelector("button").onclick=function(){
+removeFromCart(index);
+}
+
+cartItems.appendChild(li);
+
+totalPrice += item.price;
+
+});
+
+total.textContent = totalPrice;
+
+}
+
+displayProducts();
+
+</script>
+
+</body>
+</html>
